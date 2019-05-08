@@ -2,7 +2,7 @@ import pytest
 import torch
 import torch.nn as nn
 from survival_ode.models import HazardRate, LHSTotalHazardODE, TotalHazard, SurvivalLogLikelihood
-
+from survival_ode.network_building_utils import Lambda
 
 DIM_FEATURES = 128
 DIM_HIDDEN = 64
@@ -10,15 +10,6 @@ BATCH_SIZE = 512
 NUM_TIME_INTERVALS = 256
 MIN_TIME = 0
 MAX_TIME = 25
-
-
-class Lambda(nn.Module):
-    def __init__(self, lambd):
-        super().__init__()
-        self.lambd = lambd
-
-    def forward(self, x):
-        return self.lambd(x)
 
 
 @pytest.fixture

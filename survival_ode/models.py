@@ -65,4 +65,4 @@ class SurvivalLogLikelihood(nn.Module):
     def forward(self, covariates, waiting_times, censorship_flag):
         hazard_rate = self.hazard_rate(waiting_times, covariates)
         total_hazard = self.total_hazard(covariates, waiting_times)
-        return (-total_hazard + (1 - censorship_flag) * torch.log(hazard_rate)).sum()
+        return (-total_hazard + (1 - censorship_flag) * torch.log(hazard_rate)).mean()
