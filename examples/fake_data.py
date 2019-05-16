@@ -12,7 +12,9 @@ def create_dataset(n_examples, n_covariates):
     covariates = rnd.normal(size=(n_examples, n_covariates))
     time_to_event = rnd.lognormal(covariates.dot(weights))
     censorship_flags = rnd.randint(0, 2, size=n_examples)
-    waiting_times = rnd.uniform(0, time_to_event) * (1 - censorship_flags) + censorship_flags * time_to_event
+    waiting_times = (
+        rnd.uniform(0, time_to_event) * (1 - censorship_flags) + censorship_flags * time_to_event
+    )
     return covariates, waiting_times, censorship_flags
 
 

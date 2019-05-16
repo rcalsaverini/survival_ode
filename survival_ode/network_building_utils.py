@@ -35,7 +35,11 @@ def make_block(input_dim, output_dim, hidden_dim, num_layers):
 
 def make_hazard_rate_network(dim_features, dim_encoding, **layer_specs):
     return HazardRate(
-        covariates_encoder=make_block(dim_features, dim_encoding, **layer_specs["covariates_encoder"]),
+        covariates_encoder=make_block(
+            dim_features, dim_encoding, **layer_specs["covariates_encoder"]
+        ),
         time_encoder=make_block(1, dim_encoding, **layer_specs["time_encoder"]),
-        output_block=nn.Sequential(make_block(2 * dim_encoding, 1, **layer_specs["output_block"]), Lambda(torch.exp)),
+        output_block=nn.Sequential(
+            make_block(2 * dim_encoding, 1, **layer_specs["output_block"]), Lambda(torch.exp)
+        ),
     )
