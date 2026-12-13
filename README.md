@@ -22,3 +22,7 @@ This experiment uses a neural network for h and integrates the cumulative hazard
 The repository contains historical dependency requirements and tests. Inspect `requirements.txt` and `requirements_dev.txt` before creating an isolated environment; compatibility with current PyTorch versions is unverified.
 
 The code needs scientific validation before use: check the censoring convention and likelihood tensor shapes, positivity of the hazard, and whether numerical integration starts at time zero. In particular, the current forward path passes observed times to the integrator without explicitly prepending zero. No empirical performance claims are made here.
+
+## License
+
+The original software is licensed under the [MIT License](LICENSE), matching the existing setup.py classifier.
